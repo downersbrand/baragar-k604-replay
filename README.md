@@ -6,6 +6,8 @@
 
 [固定版のGPUコードと依存環境](https://github.com/downersbrand/baragar-conjecture/tree/8881cdb4ef76835f36d56f0dd6dfb9d79d2958d0/gpu)を使用し、コマンドはコード側のルートで実行する。出力先は入力フォルダーとは別の新規フォルダーを指定する。
 
+**Windows での取得:** `gpu/production` のファイルは改行も含めてハッシュを照合します。固定コミットのファイルは GitHub の Raw から元のバイトのまま取得するか、新規チェックアウトの前に、その作業コピーだけ `core.autocrlf=false` に設定してください。LF が CRLF に変換されると GPU 実行前に `candidate source binding` で停止します。その場合は固定コミットから元のファイルを取り直し、`SOURCE_MANIFEST.json` は変更しないでください。
+
     python gpu/gpu_replay.py full --seal "<このフォルダー>/seal" --atoms "<このフォルダー>/atoms" --id minus_U151_K604 --out "<新規の出力先>"
 
 保存済み原子からの行列組み立てとGPU剰余・CPUでの厳密CRTを追試する。原子の生成、全235型の再計算、Lean認証は対象外。従来の RTX 5070 の記録は 27,121 法・5 行列式一致・CPU 行列フォールバック 0 件。これは今回の実行結果ではない。
